@@ -141,7 +141,7 @@ export interface Page {
         | {
             heading: string;
             subheading?: string | null;
-            image: string | Media;
+            image?: (string | null) | Media;
             ctaButton: {
               text: string;
               link: string;
@@ -184,11 +184,14 @@ export interface Page {
         | {
             headline: string;
             subtext?: string | null;
-            button: {
-              text: string;
-              link: string;
-              style?: ('primary' | 'secondary') | null;
-            };
+            button?:
+              | {
+                  text: string;
+                  link: string;
+                  style?: ('primary' | 'secondary') | null;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'ctaBlock';
@@ -203,6 +206,7 @@ export interface Page {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -412,6 +416,7 @@ export interface PagesSelect<T extends boolean = true> {
                     text?: T;
                     link?: T;
                     style?: T;
+                    id?: T;
                   };
               id?: T;
               blockName?: T;
@@ -427,6 +432,7 @@ export interface PagesSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

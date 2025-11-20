@@ -14,14 +14,13 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
-      url: ({ data }) => {
+      url: ({ data, locale }) => {
         const baseUrl = process.env.PAYLOAD_PUBLIC_FRONTEND_URL || 'http://localhost:4000'
         if (!data?.slug) return baseUrl
-        return `${baseUrl}/${data.slug}`
+        return `${baseUrl}/${data.slug}?draft=true&locale=${locale.code}&date=${Date.now()}`
       },
     },
   },
-  versions: true,
   access: { read: () => true },
   fields: [
     {
@@ -87,4 +86,11 @@ export const Pages: CollectionConfig = {
       ],
     },
   ],
+  versions: {
+    drafts: {
+      autosave: {
+        interval: 375,
+      },
+    },
+  },
 }

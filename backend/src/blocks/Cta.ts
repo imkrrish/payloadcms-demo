@@ -25,7 +25,9 @@ export const CtaBlock: Block = {
     {
       name: 'button',
       label: 'CTA Button',
-      type: 'group',
+      type: 'array',
+      minRows: 1,
+      maxRows: 2,
       fields: [
         {
           name: 'text',

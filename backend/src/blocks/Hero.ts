@@ -26,7 +26,6 @@ export const HeroBlock: Block = {
       label: 'Background Image',
       type: 'upload',
       relationTo: 'media',
-      required: true,
     },
     {
       name: 'ctaButton',
