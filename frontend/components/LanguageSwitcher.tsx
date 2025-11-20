@@ -1,11 +1,11 @@
 "use client";
-
+import { Button } from "./ui/button";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 
-const LOCALES = [
-  { code: "en", label: "English" },
-  { code: "hi", label: "Hindi" },
-];
+// const LOCALES = [
+//   { code: "en", label: "English" },
+//   { code: "hi", label: "Hindi" },
+// ];
 
 export default function LanguageSwitcher() {
   const router = useRouter();
@@ -22,16 +22,12 @@ export default function LanguageSwitcher() {
   }
 
   return (
-    <select
-      value={currentLocale}
-      onChange={(e) => handleChange(e.target.value)}
-      className="border rounded-md px-2 py-1 text-sm bg-white"
+    <Button
+      variant="outline"
+      size="icon"
+      onClick={() => handleChange(currentLocale === "en" ? "hi" : "en")}
     >
-      {LOCALES.map((loc) => (
-        <option key={loc.code} value={loc.code}>
-          {loc.label}
-        </option>
-      ))}
-    </select>
+      {currentLocale || "en"}
+    </Button>
   );
 }

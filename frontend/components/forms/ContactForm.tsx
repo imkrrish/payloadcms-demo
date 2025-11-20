@@ -11,6 +11,7 @@ import { ContactFormValues, contactSchema } from "@/lib/validation/contact";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [loading, setLoading] = useState(false);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -24,6 +25,7 @@ export default function ContactForm() {
   async function onSubmit(values: ContactFormValues) {
     try {
       setStatus("idle");
+      setLoading(true);
 
       await axios.post(
         `${process.env.NEXT_PUBLIC_CMS_URL}/api/contactSubmissions`,
@@ -34,12 +36,13 @@ export default function ContactForm() {
           },
         }
       );
-
+      setLoading(false);
       setStatus("success");
       form.reset();
     } catch (err) {
       console.error(err);
       setStatus("error");
+      setLoading(false);
     }
   }
 
@@ -86,8 +89,8 @@ export default function ContactForm() {
       </div>
 
       {/* BUTTON */}
-      <Button type="submit" className="w-full">
-        Send Message
+      <Button type="submit" className="w-full" disabled={loading}>
+        {loading ? "Sending..." : "Send Message"}
       </Button>
 
       {/* STATUS */}

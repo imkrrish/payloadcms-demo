@@ -14,30 +14,31 @@ export default function CtaSection(props: CtaBlockType) {
   const primaryBtn = ButtonsGroup.length > 0 ? (ButtonsGroup[0] as any) : null;
 
   return (
-    <section className="w-full py-20 md:py-28 bg-neutral-50">
-      <div className="max-w-4xl mx-auto px-6 md:px-8 text-center">
-        {/* Headline */}
-        <h2 className="text-3xl md:text-4xl font-semibold mb-4">{headline}</h2>
-
-        {/* Subtext */}
-        {subtext && (
-          <p className="text-lg text-neutral-600 mb-8 max-w-2xl mx-auto">
-            {subtext}
-          </p>
-        )}
-
-        {/* CTA Button */}
-        {primaryBtn?.text && (
-          <Button
-            asChild
-            size="lg"
-            variant={primaryBtn.style === "secondary" ? "outline" : "default"}
-            className="px-8 py-6 rounded-xl shadow-sm hover:shadow-md transition-all"
-          >
-            <a href={primaryBtn.link || "#"}>{primaryBtn.text}</a>
-          </Button>
-        )}
+    <div
+      id="cta"
+      className="w-full max-w-(--breakpoint-xl) mx-auto py-6 xs:py-12 px-6"
+    >
+      <div className="container w-full mx-auto">
+        <div className="mb-8 bg-accent rounded-xl py-8 px-6 sm:py-6 text-center">
+          <h2 className="text-3xl md:text-4xl font-semibold mb-4">
+            {headline}
+          </h2>
+          {subtext && (
+            <p className="text-lg text-gray-500 mb-4 max-w-2xl mx-auto">
+              {subtext}
+            </p>
+          )}
+          {primaryBtn?.text && (
+            <Button
+              size="lg"
+              variant={primaryBtn.style === "secondary" ? "outline" : "default"}
+              className="w-full sm:w-auto rounded-full text-base"
+            >
+              <a href={primaryBtn.link || "#"}>{primaryBtn.text}</a>
+            </Button>
+          )}
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

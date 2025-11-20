@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { fetchFooter, fetchHeader } from "@/lib/cms-globals";
-import Header from "@/components/layout/Header";
+import { Header } from "@/components/layout/Header/index";
 import Footer from "@/components/layout/Footer";
+import { ThemeProvider } from "next-themes";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,13 +31,15 @@ export default async function RootLayout({
   const header = await fetchHeader();
   const footer = await fetchFooter();
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Header data={header} />
-        <main className="min-h-screen">{children}</main>
-        <Footer data={footer} />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <Header data={header} />
+          <main>{children}</main>
+          <Footer data={footer} />
+        </ThemeProvider>
       </body>
     </html>
   );

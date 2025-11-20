@@ -1,65 +1,66 @@
 "use client";
 import Image from "next/image";
 import { Page } from "@/types/payload-types";
+import { Card, CardContent, CardHeader } from "../ui/card";
 
 export type FeatureBlockType = Extract<
   NonNullable<Page["layout"]>[number],
   { blockType: "FeatureBlock" }
 >;
+
 export default function FeatureSection(props: FeatureBlockType) {
   const { heading, subheading, features } = props;
+
   return (
-    <section className="w-full bg-white py-20 md:py-28">
-      <div className="max-w-6xl mx-auto px-6 md:px-8">
-        {/* SECTION HEADINGS */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          {heading && (
-            <h2 className="text-3xl md:text-4xl font-semibold mb-4">
-              {heading}
-            </h2>
-          )}
+    <div
+      id="features"
+      className="max-w-(--breakpoint-xl) mx-auto w-full py-12 xs:py-20 px-6"
+    >
+      {heading && (
+        <h2 className="text-3xl xs:text-4xl md:text-5xl md:leading-14 font-bold tracking-tight sm:max-w-xl sm:text-center sm:mx-auto">
+          {heading}
+        </h2>
+      )}
+      {subheading && (
+        <p className="text-lg text-neutral-600 text-center">{subheading}</p>
+      )}
+      <div className="mt-8 xs:mt-14 w-full mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+        {(features || []).map((feature) => {
+          const iconUrl =
+            feature.icon &&
+            typeof feature.icon !== "string" &&
+            "url" in feature.icon
+              ? feature.icon.url
+              : null;
 
-          {subheading && (
-            <p className="text-lg text-neutral-600">{subheading}</p>
-          )}
-        </div>
-
-        {/* FEATURE GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 mt-10">
-          {(features || []).map((feat, i) => {
-            const iconUrl =
-              feat.icon && typeof feat.icon !== "string" && "url" in feat.icon
-                ? feat.icon.url
-                : null;
-
-            return (
-              <div
-                key={feat.id || i}
-                className="p-6 rounded-2xl border border-neutral-200 hover:shadow-md transition shadow-sm"
-              >
-                {/* Icon */}
+          return (
+            <Card
+              key={feature.title}
+              className="flex flex-col border rounded-xl overflow-hidden shadow-none"
+            >
+              <CardHeader>
                 {iconUrl && (
                   <Image
                     src={iconUrl}
-                    alt={feat.title}
+                    alt={feature.title}
                     width={48}
                     height={48}
-                    className="mb-5"
                   />
                 )}
-
-                {/* Title */}
-                <h3 className="text-xl font-semibold mb-3">{feat.title}</h3>
-
-                {/* Description */}
-                <p className="text-neutral-600 leading-relaxed">
-                  {feat.description}
+                <h4 className="mt-3! text-xl font-bold tracking-tight">
+                  {feature.title}
+                </h4>
+                <p className="mt-1 text-muted-foreground text-sm xs:text-[17px]">
+                  {feature.description}
                 </p>
-              </div>
-            );
-          })}
-        </div>
+              </CardHeader>
+              <CardContent className="mt-auto px-0 pb-0">
+                <div className="bg-muted h-52 ml-6 rounded-tl-xl" />
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
-    </section>
+    </div>
   );
 }
